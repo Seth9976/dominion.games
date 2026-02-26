@@ -1,0 +1,4 @@
+"use strict";
+
+var LINUX_GECKO = MAC_GECKO;
+var LINUX_WEBKIT = MAC_WEBKIT;

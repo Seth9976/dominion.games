@@ -1,0 +1,3 @@
+"use strict";
+
+var ZoneNames = [HandZone, DrawZone, DiscardZone, TrashZone, SupplyCardZone, BasicTreasureZone, BasicVictoryZone, SingleLandscapeZone, InPlayZone, HiddenWindowZone, TavernZone, NVZone, IslandZone, NonSupplyZone, HiddenWindowZone, HiddenWindowZone, HiddenWindowZone, HiddenWindowZone, HiddenWindowZone, HiddenWindowZone, DruidBoonZone, ExileZone, MouseZone, RevealZone, SetAsideZone, SkippableRevealZone, SetAsideZone, SetAsideZone, SetAsideZone, SkippableRevealZone, TheBox, SetAsideZone, InteractiveNonSupplyZone];

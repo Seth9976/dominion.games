@@ -1,0 +1,10 @@
+/* write to overwrite default */
+
+.card-name {
+    font-family: 'Microsoft JhengHei' !important;
+}
+
+.card-types,
+card-text span {
+    font-family: 'DFKai' !important;
+}

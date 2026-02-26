@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1" />
+    <meta name="description" content="Dominion Online Web Client" />
+    <meta name="keywords" content="dominion, boardgame, 2nd shuffle" />
+    <meta name="author" content="2nd Shuffle" />
+    <meta name=”apple-mobile-web-app-capable” content=”yes”>
+    <meta http-equiv="expires" content="0">
+    <title>Dominion Online</title>
+    <link rel="shortcut icon" href="favicon.ico" />
+    <link rel="stylesheet" type="text/css" href="css/dominion-webclient-head-2.0.0.min.css" />
+    <link rel="manifest" href="manifest.json" crossorigin="use-credentials">
+    <script src="connection-properties4.js"></script>
+    <script src="js/dominion-webclient-head-2.0.0.min.js"></script>
+</head>
+
+<body data-ng-app="Webclient" ng-controller="PageDisplayController as pageDisplay" class="{{pageDisplay.getLanguageClass()}}">
+    <div id="meta-study-container"></div>
+    <div class="loading-page" ng-if="pageDisplay.shouldShowLoadingPage">
+        <div class="loading-page-content-container">
+            <img class="dom-icon unselectable" src="images/dom-icon-black.png" />
+            <div class="loading-spinner unselectable"></div>
+        </div>
+    </div>
+    <div class="login-page" ng-include="'html/login-page-2.0.0.html'" ng-if="pageDisplay.shouldShowLoginPage" ng-controller="LoginController as login">
+    </div>
+    <div class="lobby-page" ng-include="'html/lobby-page-2.0.0.html'" ng-if="pageDisplay.shouldShowLobbyPage" ng-show="pageDisplay.lobbyPageIsReady" ng-style="pageDisplay.lobbyStyle" ng-controller="LobbyController as lobby">
+    </div>
+    <div ng-if="!pageDisplay.shouldKillGame">
+        <div class="game-page" ng-include="'html/game-page-2.0.0.html'" ng-if="pageDisplay.shouldShowGamePage" ng-show="pageDisplay.gamePageIsReady" ng-controller="GameDisplayController as gameDisplay" ng-style="pageDisplay.gameStyle">
+        </div>
+    </div>
+    <div class="score-page" ng-include="'html/score-page-2.0.0.html'" ng-if="pageDisplay.shouldShowScorePage" ng-style="pageDisplay.scoreStyle">
+    </div>
+    <modal-main-windows></modal-main-windows>
+    <link rel="stylesheet" type="text/css" href="css/dominion-webclient-body-2.0.0.min.css" />
+    <script src="js/dominion-webclient-body-2.0.0.min.js"></script>
+</body>
+
+</html>

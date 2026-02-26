@@ -1,0 +1,49 @@
+<div when-ready="pageDisplay.hasLoadedLogin()" wait-for-interpolation="true">
+    <img class="spear-left unselectable" src="images/spear-left.png" />
+    <img class="spear-right unselectable" src="images/spear-right.png" />
+    <div class="home-screen">
+        <img class="title-logo unselectable" src="images/large/title.webp" />
+        <form class="login-form" name="loginForm" method="post" ng-if="login.isAlive() && login.shouldShowLogin" ng-submit="login.submit()">
+            <input type="text" name="username" id="username-input" placeholder="{{login.getUsernameText()}}" ng-model="login.username" ng-if-begin="!login.shouldShowLoading" />
+            <input type="password" name="password" placeholder="{{login.getPasswordText()}}" ng-model="login.password" />
+            <input type="submit" class="login-button gold-button {{login.getLoginButtonStyle()}}" value="{{login.getLoginText()}}" />
+            <div class="login-status-text" ng-if="login.statusText.length > 0">{{login.statusText}}</div>
+            <input type="button" class="login-button copper-button legal-login{{login.getSignupClass()}}" ng-click="login.signUp()" ng-if="login.isAlive() && login.shouldShowLogin" ng-if-end="!login.shouldShowLoading" value="{{login.getSignUpText()}}" />
+            <div class="login-loading-text" ng-if="login.shouldShowLoading">{{login.getLoadingText()}}</div>
+        </form>
+        <div class="login-links-container unselectable" ng-if="login.shouldShowLogin">
+            <div class="login-links">
+                <label class="login-link oval-button" ng-click="login.forgotPassword()">{{login.getForgotPwdText()}}</label>
+                <label class="login-link oval-button" ng-click="login.kick()">{{login.getKickText()}}</label>
+                <label class="login-link oval-button" ng-click="login.hardKick()">{{login.getKickResignText()}}</label>
+            </div>
+        </div>
+        <form class="login-form" name="loginForm" method="post" ng-if="login.isAlive() && login.shouldShowPasswordReset" style="{{login.formStyle}}" ng-submit="login.resetPassword()">
+            <input type="password" placeholder="{{login.getNewPwdText()}}" ng-model="login.password" /><br/>
+            <input type="password" placeholder="{{login.getConfirmPwdText()}}" ng-model="login.repeatPassword" />
+            <br/>
+            <div class="login-status-text" ng-if="login.statusText.length > 0">{{login.statusText}}</div>
+            <input type="submit" class="login-button gold-button {{login.getResetButtonStyle()}}" value="{{login.getLoginText()}}" />
+        </form>
+        <sign-up-form></sign-up-form>
+        <div class="login-fullscreen-button copper-button small-button" ng-if="pageDisplay.fullscreenAvailable()" ng-click="login.toggleFullscreen()">
+            <div class="login-fullscreen-icon">
+            </div>
+        </div>
+        <div class="no-login-text unselectable" ng-if="!login.isAlive()">
+            {{login.getConnectionText()}}<br/><br/>
+            <button class="login-button retry-button copper-button" onclick="location.reload()">{{login.getRetryText()}}</button>
+        </div>
+    </div>
+    <div class="modal-status-text" ng-if="pageDisplay.statusText.length > 0">{{pageDisplay.statusText}}</div>
+    <language-selector></language-selector>
+    <div class="internal-links">
+        <a href="./changelog.html" target="_blank" class="internal-link unselectable">{{login.getVersionString()}}</a>
+        <a href="./terms-of-service.html" target="_blank" class="internal-link unselectable">{{login.getTOSString()}}</a>
+    </div>
+    <div class="external-links">
+        <a href="https://discord.gg/SBQkHqsx93" target="_blank" class="external-link oval-button unselectable">{{login.get2SDiscordString()}}</a>
+        <a href="http://forum.shuffleit.nl" target="_blank" class="external-link oval-button unselectable">{{login.getForumString()}}</a>
+        <a href="https://discord.gg/vMmmMBu" target="_blank" class="external-link oval-button unselectable">{{login.getDominionDiscordString()}}</a>
+    </div>
+</div>

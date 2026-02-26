@@ -1,0 +1,11 @@
+{
+    "display":      "fullscreen",
+    "icons": [
+        {
+            "src": "images/elements/victory_130.png",
+            "type": "image/png"
+        }
+    ],
+    "orientation":  "landscape",
+    "short_name":   "Dominion Online"
+}
